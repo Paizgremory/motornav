@@ -65,7 +65,7 @@ object WifiUp {
             val c = open("/up?tgt=${if (target == 1) 1 else 0}&crc=" + java.lang.Long.toHexString(crc))
             c.requestMethod = "POST"; c.doOutput = true
             c.setFixedLengthStreamingMode(data.size.toLong())
-            c.connectTimeout = 5000; c.readTimeout = 30000
+            c.connectTimeout = 5000; c.readTimeout = 60000   // v22.44: dinaikkan dari 30s - file besar ke LittleFS (C3) butuh waktu finalisasi lebih lama drpd SD card
             c.setRequestProperty("Content-Type", "application/octet-stream")
             c.outputStream.use { o ->
                 var off = 0
